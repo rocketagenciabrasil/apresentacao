@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls \"C:/Users/celin/Downloads/files/\" 2>&1)",
+      "Bash(npm install *)",
+      "Bash(npm audit *)",
+      "Bash(npx tsc *)",
+      "Bash(npm run *)",
+      "Bash(grep -v \"^./node_modules\\\\|^./.next\\\\|^.$\")",
+      "Bash(ls \"C:/Users/celin/Downloads/files/\" 2>&1; echo \"---\"; ls \"C:/Users/celin/Downloads/\" 2>&1 | head -30)",
+      "Bash(find \"C:/Users/celin/Downloads\" \"C:/Users/celin/OneDrive\" \"C:/Users/celin/Pictures\" -maxdepth 4 -type f \\\\\\( -iname \"*rocket*\" -o -iname \"*logo*\" \\\\\\) 2>/dev/null | head -30)",
+      "Bash(cp \"C:/Users/celin/Downloads/logo-rocket \\(2\\).png\" \"C:/Users/celin/OneDrive/Área de Trabalho/Pastas/Página de vendas Rocket/public/logo-icon.png\")",
+      "Bash(cp \"C:/Users/celin/Downloads/tipografia_logo-rocket.png\" \"C:/Users/celin/OneDrive/Área de Trabalho/Pastas/Página de vendas Rocket/public/logo-wordmark.png\")",
+      "Bash(cp \"C:/Users/celin/Downloads/logo-rocket.png\" \"C:/Users/celin/OneDrive/Área de Trabalho/Pastas/Página de vendas Rocket/public/logo-full.png\")",
+      "Bash(cp \"C:/Users/celin/Downloads/logo-rocket.svg\" \"C:/Users/celin/OneDrive/Área de Trabalho/Pastas/Página de vendas Rocket/public/logo-rocket.svg\")",
+      "Bash(grep -v \"^./node_modules\\\\|^./.next\\\\|^.$\\\\|^./public\")",
+      "Bash(Start-Sleep -Seconds 5)",
+      "Bash(Get-Content \"C:\\\\Users\\\\lucas\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--Users-lucas-OneDrive-Documentos-P-gina-de-vendas---Rocket-P-gina-de-vendas-Rocket\\\\c6236b72-ca13-4075-8d50-f761249c91b3\\\\tasks\\\\bzcfs52pj.output\" -Tail 20)",
+      "Bash(node -e ' *)",
+      "Bash(git init *)",
+      "Bash(git config *)",
+      "Bash(git add *)"
+    ]
+  }
+}

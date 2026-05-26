@@ -1,0 +1,239 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Base */
+  --bg-primary: #0a0a0b;
+  --bg-secondary: #111114;
+  --bg-tertiary: #16161a;
+  --bg-card: #131316;
+
+  /* Borda */
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-default: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  /* Texto */
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-tertiary: #71717a;
+  --text-muted: #52525b;
+
+  /* Acento — roxo neon Rocket */
+  --accent-primary: #8b5cf6;
+  --accent-bright: #a78bfa;
+  --accent-deep: #6d28d9;
+  --accent-glow: rgba(139, 92, 246, 0.35);
+
+  /* Gradientes */
+  --gradient-purple: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+  --gradient-fade: linear-gradient(
+    180deg,
+    rgba(139, 92, 246, 0.08) 0%,
+    transparent 100%
+  );
+  --gradient-text: linear-gradient(180deg, #fafafa 0%, #a1a1aa 100%);
+
+  /* Raio padrão Rocket: 20-28px */
+  --radius-card: 22px;
+  --radius-badge: 12px;
+}
+
+* {
+  border-color: var(--border-subtle);
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--accent-primary);
+  color: var(--text-primary);
+}
+
+/* Presentation container ------------------------------------------------ */
+#presentation-container {
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+
+#presentation-container::-webkit-scrollbar {
+  display: none;
+}
+
+/* Slide-level snap ------------------------------------------------------- */
+[data-slide-index] {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* Utility classes ------------------------------------------------------- */
+.text-gradient {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-purple {
+  background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Glow effects — Rocket brand */
+.glow-purple {
+  box-shadow:
+    0 0 0 1px rgba(139, 92, 246, 0.2),
+    0 0 40px -8px rgba(139, 92, 246, 0.4),
+    0 0 80px -20px rgba(139, 92, 246, 0.25),
+    inset 0 1px 0 rgba(167, 139, 250, 0.06);
+}
+
+.glow-purple-strong {
+  box-shadow:
+    0 0 0 1px rgba(139, 92, 246, 0.35),
+    0 0 60px -8px rgba(139, 92, 246, 0.6),
+    0 0 120px -20px rgba(139, 92, 246, 0.4),
+    inset 0 1px 0 rgba(167, 139, 250, 0.1);
+}
+
+/* Neon border card — padrão Rocket */
+.neon-card {
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  border-radius: var(--radius-card);
+  background: linear-gradient(135deg, #131316 0%, #0f0f12 100%);
+  box-shadow:
+    0 0 0 1px rgba(139, 92, 246, 0.1),
+    0 0 30px -8px rgba(139, 92, 246, 0.3),
+    0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* Gradient border utility */
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.65) 0%,
+    rgba(139, 92, 246, 0.12) 50%,
+    rgba(139, 92, 246, 0.55) 100%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ── Tipografia — Rocket Brand ────────────────────────────────────────── */
+
+/* Mega headline: Montserrat ExtraBold, Rocket style */
+.headline-mega {
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  font-size: clamp(4rem, 9.5vw, 8.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+}
+
+/* Slide headline: Montserrat Bold */
+.headline-slide {
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+/* Sub-heading below hero headlines */
+.slide-sub {
+  font-size: clamp(1.05rem, 1.5vw, 1.375rem);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Eyebrow label */
+.text-eyebrow {
+  font-size: 0.7rem;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  font-weight: 600;
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  text-transform: uppercase;
+}
+
+/* Data table Rocket style */
+.rocket-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.rocket-table th {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  padding: 0.5rem 0.875rem;
+  background: rgba(255,255,255,0.02);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.rocket-table td {
+  padding: 0.625rem 0.875rem;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+
+.rocket-table tr:last-child td {
+  border-bottom: none;
+}
+
+.rocket-table td.accent {
+  color: var(--accent-bright);
+  font-weight: 600;
+}
+
+.rocket-table td.muted {
+  color: var(--text-muted);
+}
+
+/* Stat card highlight */
+.stat-highlight {
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
